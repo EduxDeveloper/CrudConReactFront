@@ -41,7 +41,7 @@ const Products = () => {
 
     const fetchProducts = async () => {
       try {
-        const response = await fetch('https://fakestoreapi.com/products')
+        const response = await fetch('https://jsonplaceholder.typicode.com/posts')
         if (!response.ok) {
           throw new Error('Error al cargar los productos')
         }
@@ -60,7 +60,7 @@ const Products = () => {
       try {
         const response = await fetch('https://fakestoreapi.com/products/categories')
         if (!response.ok) {
-          throw new Error('Error al cargar las categorías')
+          throw new Error('Error al cargar las usuarios')
         }
 
         const data = await response.json()
@@ -133,7 +133,7 @@ const Products = () => {
         return
       }
 
-      const response = await fetch(`https://fakestoreapi.com/products/${editingProduct.id}`, {
+      const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${editingProduct.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -181,7 +181,7 @@ const Products = () => {
         return
       }
 
-      const response = await fetch(`https://fakestoreapi.com/products/${productToDelete}`, {
+      const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${productToDelete}`, {
         method: 'DELETE'
       })
 
@@ -219,7 +219,7 @@ const Products = () => {
     setProductSubmitting(true)
 
     try {
-      const response = await fetch('https://fakestoreapi.com/products', {
+      const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -245,18 +245,18 @@ const Products = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 bg-gradient-to-r from-slate-800 to-sky-400">
       {token && <Nav />}
 
       <main className="container mx-auto px-4 py-8">
         <div className="mb-6 space-y-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="text-3xl font-semibold text-slate-900">Productos</h1>
+              <h1 className="text-3xl font-semibold text-slate-900 text-white">Publicaciones</h1>
             </div>
             <div className="flex items-center gap-4">
               <div className="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
-                <p className="text-sm text-slate-500">Total productos</p>
+                <p className="text-sm text-slate-500">Total de publicaciones</p>
                 <p className="mt-1 text-xl font-semibold text-slate-900">{filteredProducts.length}</p>
               </div>
 
@@ -267,22 +267,22 @@ const Products = () => {
                     setEditingProduct(null)
                     setShowProductForm((s) => !s)
                   }}
-                  className="rounded-2xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                  className="rounded-2xl bg-[#00FF55] px-4 py-2 text-sm font-semibold text-black transition"
                 >
-                  Nuevo producto
+                  Nueva publicación
                 </button>
               </div>
             </div>
           </div>
 
           <div className="max-w-xl">
-            <label htmlFor="product-search" className="sr-only">Buscar productos</label>
+            <label htmlFor="product-search" className="sr-only">Buscar publicación</label>
             <input
               id="product-search"
               type="text"
               value={searchTerm}
               onChange={handleSearchChange}
-              placeholder="Buscar por título, descripción o categoría"
+              placeholder="Buscar por usuario, o id"
               className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
           </div>
@@ -305,7 +305,7 @@ const Products = () => {
 
         <ConfirmModal
           title="Confirmar eliminación"
-          message="¿Estás seguro de que deseas eliminar este producto? Esta acción no se puede deshacer."
+          message="¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer."
           isOpen={showDeleteConfirm}
           isDangerous={true}
           onConfirm={confirmDeleteProduct}
@@ -319,7 +319,7 @@ const Products = () => {
 
           <div className="p-4">
             {loading ? (
-              <div className="flex items-center justify-center py-20 text-slate-500">Cargando productos...</div>
+              <div className="flex items-center justify-center py-20 text-slate-500">Cargando publicaciones...</div>
             ) : error ? (
               <div className="rounded-2xl bg-rose-50 px-4 py-6 text-rose-700">{error}</div>
             ) : (
@@ -327,21 +327,19 @@ const Products = () => {
                 <table className="min-w-full divide-y divide-slate-200 text-left">
                   <thead className="bg-slate-50">
                     <tr>
-                      <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Título</th>
-                      <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Precio</th>
-                      <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Descripción</th>
-                      <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Categoría</th>
+                      <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Id</th>
+                      <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Titulo</th>
+                      <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Cuerpo</th>
                       <th className="px-6 py-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Acciones</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
                     {currentProducts.map((product) => (
                       <tr key={product.id} className="hover:bg-slate-50">
-                        <td className="px-6 py-4 align-top text-sm text-slate-700 max-w-xl wrap-break-word">{product.title}</td>
-                        <td className="px-6 py-4 align-top text-sm font-semibold text-slate-900">${product.price.toFixed(2)}</td>
-                        <td className="px-6 py-4 align-top text-sm text-slate-600 max-w-2xl wrap-break-word">{product.description}</td>
+                        <td className="px-6 py-4 align-top text-sm text-slate-700 max-w-xl wrap-break-word">{product.id}</td>
+                        <td className="px-6 py-4 align-top text-sm text-slate-600 max-w-2xl wrap-break-word">{product.title}</td>
                         <td className="px-6 py-4 align-top text-sm text-slate-700">
-                          <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{product.category}</span>
+                          <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{product.body}</span>
                         </td>
                         <td className="px-6 py-4 align-top text-sm text-slate-700">
                           <div className="flex flex-wrap gap-2">
@@ -351,14 +349,14 @@ const Products = () => {
                               disabled={loadingProductDetail}
                               className="rounded-full w-full bg-blue-600 px-3 py-1 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400"
                             >
-                              Editar producto
+                              Editar publicación
                             </button>
                             <button
                               type="button"
                               onClick={() => handleDeleteProduct(product.id)}
                               className="rounded-full w-full bg-red-600 px-3 py-1 text-white transition hover:bg-red-700"
                             >
-                              Eliminar producto
+                              Eliminar publicación
                             </button>
                           </div>
                         </td>

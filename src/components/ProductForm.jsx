@@ -5,9 +5,8 @@ const ProductForm = ({ initialData = {}, onSubmit, submitting = false, onClose, 
   // Si initialData viene con valores, se rellena el formulario con ellos.
   const [form, setForm] = useState(() => ({
     title: '',
-    price: '',
-    description: '',
-    category: '',
+    body: '',
+    userId: '',
     ...initialData
   }))
   const isEditing = !!initialData?.id // Detecta si estamos editando un producto existente.
@@ -50,7 +49,7 @@ const ProductForm = ({ initialData = {}, onSubmit, submitting = false, onClose, 
       <div className="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200">
         <div className="flex items-start justify-between">
           <h3 className="text-lg font-medium text-slate-900">
-            {isEditing ? 'Editar producto' : 'Nuevo producto'}
+            {isEditing ? 'Editar publicación' : 'Nuevo publicación'}
           </h3>
           <button
             type="button"
@@ -70,63 +69,27 @@ const ProductForm = ({ initialData = {}, onSubmit, submitting = false, onClose, 
               name="title"
               value={form.title}
               onChange={handleChange}
-              placeholder="Nombre del producto"
+              placeholder="Titulo de la pubicacion"
               className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
               required
             />
           </div>
 
-          {/* Campo de precio. */}
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Precio</label>
-            <input
-              name="price"
-              type="number"
-              step="0.01"
-              value={form.price}
-              onChange={handleChange}
-              placeholder="0.00"
-              className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
-              required
-            />
-          </div>
 
           {/* Campo de descripción. */}
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-slate-700">Descripción</label>
+            <label className="text-sm font-medium text-slate-700">Cuerpo</label>
             <textarea
-              name="description"
-              value={form.description}
+              name="body"
+              value={form.body}
               onChange={handleChange}
-              placeholder="Descripción corta del producto"
+              placeholder="Cuerpo de la publicacion"
               className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
               rows={3}
             />
           </div>
 
-          {/* Selector de categoría con opciones cargadas desde la API. */}
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Categoría</label>
-            <select
-              name="category"
-              value={form.category}
-              onChange={handleChange}
-              className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:bg-white"
-              required
-            >
-              <option value="" disabled>
-                {categories.length ? 'Selecciona una categoría' : 'Cargando categorías...'}
-              </option>
-              {form.category && !categories.includes(form.category) && (
-                <option value={form.category}>{form.category}</option>
-              )}
-              {categories.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
-          </div>
+
 
           <div className="sm:col-span-2">
             <div className="mt-2 flex items-center justify-end gap-3">
@@ -143,7 +106,7 @@ const ProductForm = ({ initialData = {}, onSubmit, submitting = false, onClose, 
                 disabled={submitting}
                 className="rounded-2xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-400"
               >
-                {submitting ? 'Guardando...' : isEditing ? 'Actualizar producto' : 'Guardar producto'}
+                {submitting ? 'Guardando...' : isEditing ? 'Actualizar post' : 'Guardar post'}
               </button>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router' // Importa
 import Home from './pages/Home' // Página de bienvenida después del login.
 import Login from './pages/Login' // Página de inicio de sesión.
 import Products from './pages/Products' // Página de administración de productos.
+import Recuperar from './pages/Recuperar'
 
 function App() {
   return (
@@ -17,6 +18,8 @@ function App() {
           <Route path="/home" element={<Home />} />
           {/* Ruta para la página de productos. */}
           <Route path="/products" element={<Products />} />
+          
+          <Route path='/recuperar' element={<Recuperar />} />
         </Routes>
       </Router>
     </>

@@ -1,7 +1,8 @@
 // Login.jsx contiene la pantalla de inicio de sesión.
 // Para este ejemplo se usa un usuario fijo en memoria y se crea un token falso.
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+
 
 // Lista de usuarios válidos usados solo para la demo del login.
 // Esta lista no viene de ninguna API; es solo un conjunto de credenciales locales.
@@ -40,7 +41,7 @@ const Login = () => {
     // Entonces redirige directamente a la página de inicio.
     const token = localStorage.getItem('fakestore_token') || sessionStorage.getItem('fakestore_token')
     if (token) {
-      navigate('/home')
+      navigate('/products')
     }
   }, [navigate])
 
@@ -75,7 +76,7 @@ const Login = () => {
       storage.setItem('fakestore_email', user.email)
 
       // Redirige a la página de inicio luego de iniciar sesión.
-      navigate('/home')
+      navigate('/products')
     } catch (error_) {
       setError(error_.message || 'Error al iniciar sesión. Intenta nuevamente.')
     } finally {
@@ -84,8 +85,8 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 rounded-4xl bg-white p-6 shadow-xl shadow-slate-200/50 md:p-10 md:flex-row md:items-center">
+    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8 flex items-center justify-center  bg-gradient-to-r from-slate-800 to-sky-400">
+      <div className="mx-auto flex w-100 max-w-6xl flex-col gap-8 rounded-4xl bg-white p-6 shadow-xl shadow-slate-200/50 md:p-10 md:flex-row md:items-center">
         <div className="w-full">
           <div className="max-w-xl">
             <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl">Inicia sesión</h1>
@@ -126,9 +127,11 @@ const Login = () => {
                 />
                 Guardar sesión
               </label>
-              <button type="button" className="text-sm font-semibold text-indigo-600 hover:text-indigo-500">
-                ¿Olvidaste tu contraseña?
-              </button>
+                   <Link
+                    to="/recuperar" className="text-sm font-semibold text-indigo-600 hover:text-indigo-500"
+                  >
+                    ¿Olvidaste tu contraseña?
+                  </Link>
             </div>
 
             {error && (
@@ -140,7 +143,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="flex w-full items-center justify-center rounded-2xl bg-[#10B7FF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-400"
             >
               {loading ? 'Ingresando...' : 'Iniciar sesión'}
             </button>
